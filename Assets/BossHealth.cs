@@ -15,16 +15,18 @@ public class BossHealth : MonoBehaviour
         UpdateText();
     }
 
-    public void TakeHit(int amount)
+        public void TakeHit(int amount)
     {
         hp -= amount;
         UpdateText();
 
         if (hp <= 0)
         {
+            Fx.Burst(transform.position, new Color(1f, 0.6f, 0.2f), 45);
             GetComponent<Collider2D>().enabled = false;
             GetComponent<BossAttack>().enabled = false;
-            Invoke(nameof(Win), stats.defeatDelay);        }
+            Invoke(nameof(Win), stats.defeatDelay);
+        }
     }
 
        void Win()

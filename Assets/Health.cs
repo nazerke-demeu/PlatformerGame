@@ -23,11 +23,13 @@ public class Health : MonoBehaviour
             Die();
     }
 
-    public void TakeDamage(int amount)
+        public void TakeDamage(int amount)
     {
         if (invincible || dead) return;
 
         hp -= amount;
+        Fx.Burst(transform.position, new Color(1f, 0.3f, 0.25f), 20);
+
         if (hp <= 0)
         {
             Die();

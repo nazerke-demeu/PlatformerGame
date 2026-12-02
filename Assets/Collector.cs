@@ -16,8 +16,9 @@ public class Collector : MonoBehaviour
         if (other.CompareTag("Coin"))
         {
             coins++;
-                        Sfx.I.Play(Sfx.I.coin);
             coinText.text = "Coins: " + coins;
+            if (Sfx.I != null) Sfx.I.Play(Sfx.I.coin);
+            Fx.Burst(other.transform.position, new Color(1f, 0.85f, 0.2f), 10);
             Destroy(other.gameObject);
         }
     }
