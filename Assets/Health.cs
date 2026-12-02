@@ -6,15 +6,18 @@ public class Health : MonoBehaviour
 {
     public PlayerStats stats;
     public int hp;
+    public float flashWindow = 0.15f;
 
     bool invincible;
     bool dead;
     SpriteRenderer sr;
+    HitFlash flash;
 
     void Awake()
     {
         hp = stats.maxHp;
         sr = GetComponent<SpriteRenderer>();
+        flash = GetComponent<HitFlash>();
     }
 
     void Update()
@@ -23,12 +26,13 @@ public class Health : MonoBehaviour
             Die();
     }
 
-        public void TakeDamage(int amount)
+    public void TakeDamage(int amount)
     {
         if (invincible || dead) return;
 
         hp -= amount;
         Fx.Burst(transform.position, new Color(1f, 0.3f, 0.25f), 20);
+        if (flash != null) flash.Flash();
 
         if (hp <= 0)
         {
@@ -37,6 +41,7 @@ public class Health : MonoBehaviour
         }
 
         if (Sfx.I != null) Sfx.I.PlayHit();
+        Juice.Hurt();
         StartCoroutine(Invincibility());
     }
 
@@ -48,6 +53,7 @@ public class Health : MonoBehaviour
     IEnumerator Invincibility()
     {
         invincible = true;
+        yield return new WaitForSeconds(flashWindow);
         for (int i = 0; i < stats.blinkCount; i++)
         {
             sr.enabled = false;

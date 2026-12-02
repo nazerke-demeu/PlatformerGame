@@ -13,6 +13,7 @@ public class Fx : MonoBehaviour
 
     public static void Burst(Vector3 pos, Color color, int count)
     {
+        if (!Juice.On) return;
         if (I == null || I.sparks == null) return;
 
         ParticleSystem ps = Instantiate(I.sparks, pos, Quaternion.identity);

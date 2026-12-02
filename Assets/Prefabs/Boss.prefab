@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1277648388316583385}
   - component: {fileID: 4535874236663119961}
   - component: {fileID: 5127092485433055571}
+  - component: {fileID: -5077109930464845437}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Untagged
@@ -62,7 +63,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 1366437a24745dd44bb147e4e1639d92, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -168,7 +169,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   stats: {fileID: 11400000, guid: ff4e734e2d4058048934090e5aa30d59, type: 2}
   hpText: {fileID: 0}
-  winDelay: 1
 --- !u!114 &5127092485433055571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,3 +183,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossAttack
   stats: {fileID: 11400000, guid: ff4e734e2d4058048934090e5aa30d59, type: 2}
   fireballPrefab: {fileID: 5947351646077014501, guid: 2fa66660001a26141980c9f607a2d818, type: 3}
+--- !u!114 &-5077109930464845437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6480311538498477368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c615ed1de8d80d642bb0f87d2fce3695, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  holdTime: 0.08
+  fadeSpeed: 20
