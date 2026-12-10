@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 60308629b5330dc419433f87b8718b5d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 73642688512
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 366010843136
+    m_Localized: Levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 443076984832
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 480540508160
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 517244862464
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574463557632
+    m_Localized: Restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 641337540608
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683247026176
+    m_Localized: Next level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 718844084224
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750750154752
+    m_Localized: +1 life (ad)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781527957504
+    m_Localized: Score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 836901158912
+    m_Localized: Coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870476562432
+    m_Localized: Time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946125029376
+    m_Localized: Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 949702770688
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951850254336
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1084755165184
+    m_Localized: Sounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1115264532480
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1145635487744
+    m_Localized: Privacy policy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1175960305664
+    m_Localized: Level complete!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1203487522816
+    m_Localized: You win!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1213868425216
+    m_Localized: Game over
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
