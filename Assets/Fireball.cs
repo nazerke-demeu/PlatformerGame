@@ -3,17 +3,11 @@ using UnityEngine;
 public class Fireball : MonoBehaviour
 {
     int damage;
-    float lifetime;
 
     public void Init(int dmg, float life)
     {
         damage = dmg;
-        lifetime = life;
-    }
-
-    void Start()
-    {
-        Destroy(gameObject, lifetime);
+        Pools.ReleaseAfter(gameObject, life);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -22,11 +16,11 @@ public class Fireball : MonoBehaviour
         if (h != null)
         {
             h.TakeDamage(damage);
-            Destroy(gameObject);
+            Pools.Release(gameObject);
         }
         else if (other.CompareTag("Ground"))
         {
-            Destroy(gameObject);
+            Pools.Release(gameObject);
         }
     }
 }

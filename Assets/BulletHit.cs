@@ -11,7 +11,7 @@ public class BulletHit : MonoBehaviour
         {
             Fx.Burst(transform.position, new Color(1f, 0.75f, 0.25f), 16);
             boss.TakeHit(damage);
-            Destroy(gameObject);
+            Pools.Release(gameObject);
         }
     }
 }

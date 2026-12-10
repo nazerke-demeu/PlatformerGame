@@ -37,9 +37,9 @@ public class BossAttack : MonoBehaviour
         }
     }
 
-    void Shoot()
+        void Shoot()
     {
-        GameObject f = Instantiate(fireballPrefab, transform.position, Quaternion.identity);
+        GameObject f = Pools.Get(fireballPrefab, transform.position, Quaternion.identity);
         f.GetComponent<Fireball>().Init(stats.damage, stats.projectileLifetime);
         Vector2 dir = ((Vector2)player.position - (Vector2)transform.position).normalized;
         f.GetComponent<Rigidbody2D>().linearVelocity = dir * stats.projectileSpeed;

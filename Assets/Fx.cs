@@ -16,7 +16,8 @@ public class Fx : MonoBehaviour
         if (!Juice.On) return;
         if (I == null || I.sparks == null) return;
 
-        ParticleSystem ps = Instantiate(I.sparks, pos, Quaternion.identity);
+        GameObject go = Pools.Get(I.sparks.gameObject, pos, Quaternion.identity);
+        ParticleSystem ps = go.GetComponent<ParticleSystem>();
 
         ParticleSystem.MainModule main = ps.main;
         main.startColor = color;
@@ -25,5 +26,9 @@ public class Fx : MonoBehaviour
         ParticleSystem.Burst b = em.GetBurst(0);
         b.count = (float)count;
         em.SetBurst(0, b);
+
+        ps.Clear();
+        ps.Play();
+        Pools.ReleaseAfter(go, 2f);
     }
 }
