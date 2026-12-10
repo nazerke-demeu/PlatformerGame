@@ -5,6 +5,11 @@ public class MenuController : MonoBehaviour
     public GameObject levelPanel;
     public GameObject confirmPanel;
 
+    void Start()
+    {
+        if (Ads.I != null) Ads.I.ShowBanner();   // banner только в меню
+    }
+
     public void PlayGame()
     {
         GameSession.StartLevel(0);
@@ -30,7 +35,7 @@ public class MenuController : MonoBehaviour
         confirmPanel.SetActive(false);
     }
 
-            public void ConfirmReset()
+    public void ConfirmReset()
     {
         SaveSystem.ResetAll();
         confirmPanel.SetActive(false);

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.SceneManagement;
 
+// Один пул на каждый префаб: пули, огненные шары, искры.
 public static class Pools
 {
     static readonly Dictionary<GameObject, ObjectPool<GameObject>> pools =
@@ -16,6 +17,7 @@ public static class Pools
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
+    // Сцена перезагрузилась (смерть, новый уровень): старые объекты уничтожены, пулы строим заново.
     static void OnSceneLoaded(Scene s, LoadSceneMode m)
     {
         pools.Clear();
@@ -41,7 +43,7 @@ public static class Pools
                     if (r != null) r.linearVelocity = Vector2.zero;
                     go.SetActive(false);
                 },
-                actionOnDestroy: go => Object.Destroy(go),
+                actionOnDestroy: go => { if (go != null && Application.isPlaying) Object.Destroy(go); },
                 collectionCheck: false,
                 defaultCapacity: 20,
                 maxSize: 100);
@@ -68,6 +70,7 @@ public static class Pools
     }
 }
 
+// Вешается на объект автоматически: помнит свой пул и таймер возврата.
 public class PooledObject : MonoBehaviour
 {
     public ObjectPool<GameObject> pool;

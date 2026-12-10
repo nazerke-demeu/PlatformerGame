@@ -12,12 +12,14 @@ public class Health : MonoBehaviour
     bool dead;
     SpriteRenderer sr;
     HitFlash flash;
+    Vector3 startPos;   // сюда вернём героя, если он упал в пропасть и купил жизнь за рекламу
 
     void Awake()
     {
         hp = stats.maxHp;
         sr = GetComponent<SpriteRenderer>();
         flash = GetComponent<HitFlash>();
+        startPos = transform.position;
     }
 
     void Update()
@@ -81,11 +83,36 @@ public class Health : MonoBehaviour
         GetComponent<Rigidbody2D>().simulated = false;
         sr.enabled = false;
 
-        Invoke(nameof(Reload), delay);
+        Invoke(nameof(ShowDeathScreen), delay);
+    }
+
+    // После звука смерти показываем экран с кнопками. Если его нет в сцене, просто перезапуск.
+    void ShowDeathScreen()
+    {
+        if (DeathScreen.I != null) DeathScreen.I.Show(this);
+        else Reload();
+    }
+
+    // Вызывается ТОЛЬКО после того, как игрок досмотрел рекламу (награда)
+    public void Revive()
+    {
+        dead = false;
+        hp = 1;
+
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        if (transform.position.y < stats.fallLimit)
+            transform.position = startPos;   // упал в пропасть: возвращаем на старт
+        rb.linearVelocity = Vector2.zero;
+        rb.simulated = true;
+
+        GetComponent<PlayerController>().enabled = true;
+        sr.enabled = true;
+        StartCoroutine(Invincibility());   // короткая неуязвимость после возрождения
     }
 
     void Reload()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
