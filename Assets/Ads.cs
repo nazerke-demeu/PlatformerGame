@@ -2,7 +2,6 @@ using GoogleMobileAds.Api;
 using GoogleMobileAds.Common;
 using UnityEngine;
 
-// Менеджер рекламы: rewarded, interstitial, banner. Только ТЕСТОВЫЕ ID Google.
 public class Ads : MonoBehaviour
 {
     public static Ads I;
@@ -17,14 +16,14 @@ public class Ads : MonoBehaviour
     const string BannerId   = "ca-app-pub-3940256099942544/2934735716";
 #endif
 
-    const float InterCooldown = 180f;   // не чаще одной полноэкранной рекламы в 3 минуты
+    const float InterCooldown = 180f;  
 
     RewardedAd rewarded;
     InterstitialAd inter;
     BannerView banner;
-    float lastFullScreenAd = -999f;     // время последней полноэкранной рекламы
+    float lastFullScreenAd = -999f;     
     bool initialized;
-    bool bannerWanted;                  // меню просит banner, даже если Init ещё не закончен
+    bool bannerWanted;                 
 
     void Awake()
     {
@@ -32,19 +31,16 @@ public class Ads : MonoBehaviour
         I = this;
         DontDestroyOnLoad(gameObject);
 
-        // Защита: в dev-сборке допустимы только тестовые ID
         if (!RewardedId.StartsWith("ca-app-pub-3940256099942544"))
             Debug.LogError("REAL ad unit ID in a dev build!");
     }
 
-    // Вызывается один раз, после проверки согласия (Consent)
     public void Init()
     {
         if (initialized) return;
         initialized = true;
         MobileAds.Initialize((InitializationStatus status) =>
         {
-            // колбэк может прийти не в главном потоке, поэтому через ExecuteInUpdate
             MobileAdsEventExecutor.ExecuteInUpdate(() =>
             {
                 LoadRewarded();
@@ -54,7 +50,6 @@ public class Ads : MonoBehaviour
         });
     }
 
-    // ---------- Rewarded ----------
     void LoadRewarded()
     {
         if (rewarded != null) { rewarded.Destroy(); rewarded = null; }
@@ -62,11 +57,11 @@ public class Ads : MonoBehaviour
         {
             if (error != null) { Debug.LogWarning("Rewarded not loaded: " + error); return; }
             rewarded = ad;
-            rewarded.OnAdFullScreenContentClosed += LoadRewarded;   // подгружаем следующую
+            rewarded.OnAdFullScreenContentClosed += LoadRewarded;  
         });
     }
 
-    public bool RewardReady => rewarded != null && rewarded.CanShowAd();   // кнопка видна только когда true
+    public bool RewardReady => rewarded != null && rewarded.CanShowAd();  
 
     public void ShowRewarded(System.Action giveReward)
     {
@@ -74,12 +69,10 @@ public class Ads : MonoBehaviour
         lastFullScreenAd = Time.realtimeSinceStartup;
         rewarded.Show((Reward reward) =>
         {
-            // ЕДИНСТВЕННОЕ место, где даём награду: игрок досмотрел рекламу
             MobileAdsEventExecutor.ExecuteInUpdate(giveReward);
         });
     }
 
-    // ---------- Interstitial ----------
     void LoadInterstitial()
     {
         if (inter != null) { inter.Destroy(); inter = null; }
@@ -91,7 +84,6 @@ public class Ads : MonoBehaviour
         });
     }
 
-    // Вызывать только в естественной паузе (между уровнями), никогда в уровне
     public void ShowInterstitialIfAllowed()
     {
         bool cooledDown = Time.realtimeSinceStartup - lastFullScreenAd >= InterCooldown;
@@ -102,7 +94,6 @@ public class Ads : MonoBehaviour
         }
     }
 
-    // ---------- Banner (только меню) ----------
     public void ShowBanner()
     {
         bannerWanted = true;
